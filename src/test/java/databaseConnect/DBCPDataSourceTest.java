@@ -19,7 +19,7 @@ class DBCPDataSourceTest {
     void testIncorrectConnect() {
         dbcp.setUrl("jdbc:postgresql://localhost:5432/TestCruiseCompany123123");
         dbcp.setUsername("postgres");
-        dbcp.setPassword("eSquire021840984123123");
+        dbcp.setPassword("wrong-password");
 
         try {
             assertThrows(SQLException.class, (Executable) dbcp.getConnection());
@@ -32,7 +32,7 @@ class DBCPDataSourceTest {
     void testSimpleConnect() {
         dbcp.setUrl("jdbc:postgresql://localhost:5432/TestCruiseCompany");
         dbcp.setUsername("postgres");
-        dbcp.setPassword("eSquire021840984");
+        dbcp.setPassword(System.getenv("DB_PASSWORD"));
         try {
             assertDoesNotThrow((Executable) dbcp.getConnection());
         } catch (SQLException e) {
